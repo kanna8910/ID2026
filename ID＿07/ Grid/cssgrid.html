@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grid Layout</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: sans-serif;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 120px 1fr 120px;
+    grid-template-rows: 120px 120px 210px 120px;
+    gap: 8px;
+    max-width: 660px;
+    margin: 0 auto;
+
+    grid-template-areas:
+        "header header header"
+        "nav main ad"
+        "nav main side"
+        "footer footer footer";
+}
+
+.header {
+    grid-area: header;
+    background-color: #ffa5a5;
+    border-radius: 12px 12px 0 0;
+    padding: 15px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+.nav {
+    grid-area: nav;
+    background-color: #aaaaff;
+    padding: 15px;
+}
+
+.main {
+    grid-area: main;
+    background-color: #a5ffa5;
+    padding: 15px;
+}
+
+.ad {
+    grid-area: ad;
+    background-color: #888888;
+    padding: 15px;
+}
+
+.side {
+    grid-area: side;
+    background-color: #ffa5ff;
+    padding: 15px;
+}
+
+.footer {
+    grid-area: footer;
+    background-color: #aaaaaa;
+    border-radius: 0 0 12px 12px;
+    padding: 15px;
+}
+</style>
+<body>
+
+    <div class="container">
+
+        <header class="header">
+            <h1>タイトル</h1>
+        </header>
+
+        <nav class="nav">
+            ナビ
+        </nav>
+
+        <main class="main">
+            メイン
+        </main>
+
+        <div class="ad">
+            広告
+        </div>
+
+        <aside class="side">
+            サイド
+        </aside>
+
+        <footer class="footer">
+            フッター
+        </footer>
+
+    </div>
+
+</body>
+</html>
